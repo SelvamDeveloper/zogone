@@ -53,8 +53,11 @@
   flex: 1;
 }
 
-.zg-admin__nav a {
-  display: block;
+.zg-admin__nav a,
+.zg-admin__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 10px 12px;
   border-radius: 6px;
   color: rgba(255, 255, 255, 0.72);
@@ -62,7 +65,8 @@
   font-weight: 500;
 }
 
-.zg-admin__nav a:hover {
+.zg-admin__nav a:hover,
+.zg-admin__nav-link:hover {
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
 }
@@ -72,12 +76,35 @@
   color: #fff;
 }
 
+.zg-admin__nav a span {
+  flex: 1;
+}
+
+.zg-admin__nav-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--zg-bleach);
+  color: var(--zg-ink);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
 .zg-admin__nav-label {
   margin: 16px 12px 6px;
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.4);
+}
+
+.zg-admin__menu-btn,
+.zg-admin__backdrop {
+  display: none;
 }
 
 .zg-admin__sidebar-foot {
@@ -169,6 +196,294 @@
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 16px;
+}
+
+.zg-admin-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.zg-admin-card__head h2 {
+  margin-bottom: 0;
+}
+
+.zg-admin-card__head a {
+  font-size: 13px;
+  color: var(--zg-graphite);
+}
+
+.zg-admin-help {
+  margin: -8px 0 4px;
+  font-size: 13px;
+  color: var(--zg-stone);
+  font-weight: 400;
+}
+
+.zg-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.zg-admin-toolbar input,
+.zg-admin-toolbar select {
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid var(--zg-line);
+  background: #fff;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.zg-admin-quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.zg-admin-quick__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--zg-line);
+  border-radius: 8px;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.zg-admin-quick__item:hover {
+  border-color: var(--zg-ink);
+  transform: translateY(-1px);
+}
+
+.zg-admin-quick__item strong {
+  display: block;
+  font-size: 14px;
+}
+
+.zg-admin-quick__item em {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--zg-stone);
+}
+
+.zg-admin-dash-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.zg-admin-msg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.zg-admin-msg-list a {
+  display: grid;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: 6px;
+  color: inherit;
+}
+
+.zg-admin-msg-list a:hover {
+  background: var(--zg-ash);
+}
+
+.zg-admin-msg-list span {
+  font-size: 13px;
+  color: var(--zg-graphite);
+}
+
+.zg-admin-msg-list em {
+  font-size: 12px;
+  font-style: normal;
+  color: var(--zg-stone);
+}
+
+.zg-admin-inbox {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.zg-admin-inbox__list {
+  padding: 8px;
+  max-height: calc(100vh - 180px);
+  overflow: auto;
+}
+
+.zg-admin-inbox__list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.zg-admin-inbox__item {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.zg-admin-inbox__item:hover,
+.zg-admin-inbox__item.is-active {
+  background: var(--zg-ash);
+}
+
+.zg-admin-inbox__item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.zg-admin-inbox__subject {
+  font-size: 13px;
+  color: var(--zg-charcoal);
+}
+
+.zg-admin-inbox__meta {
+  font-size: 12px;
+  color: var(--zg-stone);
+}
+
+.zg-admin-inbox__detail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.zg-admin-inbox__detail-head h2 {
+  margin-bottom: 6px;
+}
+
+.zg-admin-inbox__detail-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--zg-graphite);
+}
+
+.zg-admin-inbox__body {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  padding: 16px;
+  background: var(--zg-ash);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.zg-admin-empty--rich {
+  display: grid;
+  gap: 6px;
+}
+
+.zg-admin-empty--rich strong {
+  color: var(--zg-ink);
+  font-size: 15px;
+}
+
+.zg-admin-empty--rich p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.zg-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.zg-admin-tabs button {
+  border: 1px solid var(--zg-line);
+  background: #fff;
+  color: var(--zg-graphite);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.zg-admin-tabs button.is-active {
+  background: var(--zg-ink);
+  border-color: var(--zg-ink);
+  color: #fff;
+}
+
+.zg-admin-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.zg-admin-upload {
+  display: grid;
+  gap: 8px;
+}
+
+.zg-admin-upload__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--zg-charcoal);
+}
+
+.zg-admin-upload__preview {
+  width: min(100%, 280px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--zg-ash);
+  border: 1px solid var(--zg-line);
+}
+
+.zg-admin-upload__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zg-admin-upload__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.zg-admin-upload__row input[type='url'] {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid var(--zg-line);
+  border-radius: 4px;
+  font: inherit;
 }
 
 .zg-admin-table-wrap {
@@ -331,21 +646,93 @@
   width: auto;
 }
 
+@media (max-width: 1100px) {
+  .zg-admin-quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zg-admin-dash-grid,
+  .zg-admin-inbox {
+    grid-template-columns: 1fr;
+  }
+
+  .zg-admin-inbox__list {
+    max-height: 320px;
+  }
+}
+
 @media (max-width: 900px) {
   .zg-admin {
     grid-template-columns: 1fr;
   }
 
+  .zg-admin__menu-btn {
+    display: inline-grid;
+    place-items: center;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 60;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--zg-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--zg-ink);
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .zg-admin__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    border: 0;
+    background: rgba(17, 17, 17, 0.45);
+    cursor: pointer;
+  }
+
   .zg-admin__sidebar {
-    position: relative;
-    height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: min(86vw, 280px);
+    height: 100vh;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+  }
+
+  .zg-admin.is-nav-open .zg-admin__sidebar {
+    transform: translateX(0);
   }
 
   .zg-admin__main {
-    padding: 20px 16px 48px;
+    padding: 72px 16px 48px;
+  }
+
+  .zg-admin__top {
+    flex-direction: column;
   }
 
   .zg-admin-form--grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .zg-admin-quick {
+    grid-template-columns: 1fr;
+  }
+
+  .zg-admin-toolbar {
+    width: 100%;
+  }
+
+  .zg-admin-toolbar input,
+  .zg-admin-toolbar select {
+    flex: 1;
+    min-width: 0;
   }
 }

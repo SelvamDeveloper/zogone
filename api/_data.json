@@ -1,8 +1,23 @@
 {
   "categories": [
-    { "id": "cat-oversized", "name": "Oversized Tee", "slug": "oversized-tee", "count": 2 },
-    { "id": "cat-full-sleeve", "name": "Full Sleeve Tee", "slug": "full-sleeve-tee", "count": 0 },
-    { "id": "cat-hoodie", "name": "Hoodie", "slug": "hoodie", "count": 0 }
+    {
+      "id": "cat-oversized",
+      "name": "Oversized Tee",
+      "slug": "oversized-tee",
+      "count": 2
+    },
+    {
+      "id": "cat-full-sleeve",
+      "name": "Full Sleeve Tee",
+      "slug": "full-sleeve-tee",
+      "count": 0
+    },
+    {
+      "id": "cat-hoodie",
+      "name": "Hoodie",
+      "slug": "hoodie",
+      "count": 0
+    }
   ],
   "collections": [
     {
@@ -36,8 +51,13 @@
         "Handmade Bleach Art",
         "Numbered Limited Edition"
       ],
-      "colors": ["Black"],
-      "sizes": ["M", "L"],
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
       "inStock": true,
       "images": [
         {
@@ -51,7 +71,10 @@
           "url": "https://zogone.com/wp-content/uploads/2023/02/zogone-1.png"
         }
       ],
-      "tags": ["limited", "bleach-art"]
+      "tags": [
+        "limited",
+        "bleach-art"
+      ]
     },
     {
       "id": "1739",
@@ -73,8 +96,14 @@
         "Handmade Bleach Art",
         "Numbered Limited Edition"
       ],
-      "colors": ["Black"],
-      "sizes": ["M", "L", "XL"],
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
       "inStock": true,
       "images": [
         {
@@ -83,7 +112,10 @@
           "url": "https://zogone.com/wp-content/uploads/2023/02/zogone-1.png"
         }
       ],
-      "tags": ["limited", "bleach-art"]
+      "tags": [
+        "limited",
+        "bleach-art"
+      ]
     }
   ],
   "journal": [
@@ -94,7 +126,10 @@
       "category": "Craft",
       "date": "Since 2024",
       "excerpt": "Continue Reading",
-      "image": "https://zogone.com/wp-content/uploads/2023/09/20230930183008_fpdl.in_white-tshirt-mockup-with-green-leaves_838754-4671_large.jpg"
+      "image": "https://zogone.com/wp-content/uploads/2023/09/20230930183008_fpdl.in_white-tshirt-mockup-with-green-leaves_838754-4671_large.jpg",
+      "body": "Continue Reading",
+      "status": "published",
+      "publishedAt": null
     },
     {
       "id": "j2",
@@ -103,7 +138,10 @@
       "category": "Materials",
       "date": "Since 2024",
       "excerpt": "Continue Reading",
-      "image": "https://zogone.com/wp-content/uploads/2023/09/20230930182216_fpdl.in_professional-t-shirt-product-shot-hanging-display-generative-ai_978425-635_large.jpg"
+      "image": "https://zogone.com/wp-content/uploads/2023/09/20230930182216_fpdl.in_professional-t-shirt-product-shot-hanging-display-generative-ai_978425-635_large.jpg",
+      "body": "Continue Reading",
+      "status": "published",
+      "publishedAt": null
     },
     {
       "id": "j3",
@@ -112,7 +150,10 @@
       "category": "Drop Notes",
       "date": "Drop 01",
       "excerpt": "Continue Reading",
-      "image": "https://zogone.com/wp-content/uploads/2023/09/20230930182310_fpdl.in_free-photo-new-colorful-tshirts-mockup-with-copy-space-drak-color-background_505522-801_large.jpg"
+      "image": "https://zogone.com/wp-content/uploads/2023/09/20230930182310_fpdl.in_free-photo-new-colorful-tshirts-mockup-with-copy-space-drak-color-background_505522-801_large.jpg",
+      "body": "Continue Reading",
+      "status": "published",
+      "publishedAt": null
     }
   ],
   "settings": {
@@ -121,6 +162,100 @@
     "newsletterText": "Sign up for limited releases, lore notes, and early access — not endless discount noise.",
     "contactEmail": "hello@zogone.com",
     "contactPhone": "7871229126",
-    "storeNote": "Online only — India"
+    "storeNote": "Online only — India",
+    "contactStore": "Online only — India",
+    "contactHours": "Replies within 1–2 business days",
+    "contactMapHint": "Reach us at hello@zogone.com or Instagram @zogonedotcom."
+  },
+  "cms": {
+    "heroSlides": [
+      {
+        "id": "hero-1",
+        "title": "Handmade bleach-art\nin ultra-limited drops",
+        "subtitle": "Rare, story-driven pieces inspired by history, space, and mystery.",
+        "cta": "Shop Drop 01",
+        "link": "/shop/",
+        "image": "https://zogone.com/wp-content/uploads/2023/09/20230930182310_fpdl.in_free-photo-new-colorful-tshirts-mockup-with-copy-space-drak-color-background_505522-801_large.jpg"
+      },
+      {
+        "id": "hero-2",
+        "title": "Numbered pieces.\nTiny editions.",
+        "subtitle": "Each shirt is bleach-painted by hand on heavy cotton — no two are the same.",
+        "cta": "Explore shop",
+        "link": "/shop/",
+        "image": "https://zogone.com/wp-content/uploads/2023/09/black-blouse-store-scaled.jpg"
+      },
+      {
+        "id": "hero-3",
+        "title": "Quiet rarity.\nModern craft.",
+        "subtitle": "Premium minimal apparel for collectors who notice the hidden details.",
+        "cta": "Shop now",
+        "link": "/shop/",
+        "image": "https://zogone.com/wp-content/uploads/2023/09/shirt-mockup-concept-with-plain-clothing-1-scaled.jpg"
+      }
+    ],
+    "promoTiles": [
+      {
+        "id": "tile-1",
+        "eyebrow": "CRAFT",
+        "title": "Handmade Bleach Art",
+        "cta": "SEE MORE",
+        "link": "/shop/",
+        "image": "https://zogone.com/wp-content/uploads/2023/09/shirt-mockup-concept-with-plain-clothing-1-scaled.jpg"
+      },
+      {
+        "id": "tile-2",
+        "eyebrow": "FIT",
+        "title": "Fit & Comfort",
+        "cta": "SHOP NOW",
+        "link": "/shop/",
+        "image": "https://zogone.com/wp-content/uploads/2023/09/black-blouse-store-scaled-800x533.jpg"
+      },
+      {
+        "id": "tile-3",
+        "eyebrow": "DROPS",
+        "title": "Ultra-Limited Editions",
+        "cta": "SHOP NOW",
+        "link": "/shop/",
+        "image": "https://zogone.com/wp-content/uploads/2023/09/20230930182419_fpdl.in_black-cap-mockup-template-ai-generated_698858-942_medium.jpg"
+      }
+    ],
+    "bannerPair": [
+      {
+        "id": "banner-1",
+        "title": "Drop 01 — Shadow Orbit",
+        "cta": "SHOP DROP",
+        "link": "/shop/",
+        "image": "https://zogone.com/wp-content/uploads/2023/09/20230930182844_fpdl.in_indigo-tshirt-hanger-photo-realistic-illustration_676904-8933_large.jpg"
+      },
+      {
+        "id": "banner-2",
+        "title": "Heavy cotton. Soft fit.",
+        "cta": "SEE DETAILS",
+        "link": "/shop/",
+        "image": "https://zogone.com/wp-content/uploads/2023/09/20230930182647_fpdl.in_olive-tshirt-hanger-photo-realistic-illustration_676904-8946_large.jpg"
+      }
+    ],
+    "sections": {
+      "limitedEyebrow": "Drop 01",
+      "limitedTitle": "Limited Collection",
+      "limitedSub": "Numbered bleach-art pieces — when a drop closes, it closes.",
+      "arrivalsTitle": "New Arrivals",
+      "arrivalsSub": "Fresh from the current drop.",
+      "featuredTitle": "Featured Pieces",
+      "journalTitle": "Drop notes",
+      "journalSub": "Craft, materials, and the lore behind each release.",
+      "reviewQuote": "Soft heavy cotton, quiet bleach work — feels rare without screaming for attention.",
+      "instagramHandle": "@zogonedotcom",
+      "instagramSub": "Drops, process, and quiet details — on Instagram."
+    },
+    "productLayout": {
+      "homeGridColumns": 2,
+      "shopGridColumns": 3,
+      "cardStyle": "minimal",
+      "imageAspect": "portrait",
+      "showEdition": true,
+      "showCompareAt": true
+    }
   }
 }

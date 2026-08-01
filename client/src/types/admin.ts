@@ -1,5 +1,3 @@
-import type { Collection, JournalPost, Product } from './catalog';
-
 export type AdminStats = {
   products: number;
   inStock: number;
@@ -10,6 +8,22 @@ export type AdminStats = {
   ordersByStatus: Record<string, number>;
   revenue: number;
   currency: string;
+  contacts: number;
+  contactsNew: number;
+};
+
+export type ContactStatus = 'new' | 'read' | 'archived';
+
+export type ContactMessage = {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: ContactStatus;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type OrderStatus =
@@ -70,6 +84,39 @@ export type SiteSettings = {
   contactEmail: string;
   contactPhone: string;
   storeNote: string;
+  contactStore: string;
+  contactHours: string;
+  contactMapHint: string;
+  notifyAdminEmail?: string;
+  emailNotifyCustomerOrders?: boolean;
+  emailNotifyAdminOrders?: boolean;
+  emailNotifyStatusUpdates?: boolean;
+  emailNotifyAdminContacts?: boolean;
+  emailNotifyContactAutoReply?: boolean;
 };
 
-export type { Collection, JournalPost, Product };
+export type ReportSummary = {
+  summary: {
+    orders: number;
+    activeOrders: number;
+    revenue: number;
+    averageOrderValue: number;
+    products: number;
+    inStock: number;
+    contacts: number;
+    contactsNew: number;
+    journal: number;
+    currency: string;
+  };
+  byStatus: Record<string, number>;
+  topProducts: Array<{
+    productId?: string;
+    slug: string;
+    name: string;
+    qty: number;
+    revenue: number;
+  }>;
+  daily: Array<{ day: string; orders: number; revenue: number }>;
+};
+
+export type { Collection, CmsContent, JournalPost, Product } from './catalog';

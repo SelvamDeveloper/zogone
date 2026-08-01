@@ -3,7 +3,11 @@ import cors from 'cors';
 import authRoutes from './routes/auth.js';
 import catalogRoutes from './routes/catalog.js';
 import ordersRoutes from './routes/orders.js';
+import contactRoutes from './routes/contact.js';
 import adminRoutes from './routes/admin.js';
+import uploadsRoutes from './routes/uploads.js';
+import reportsRoutes from './routes/reports.js';
+import { UPLOAD_DIR } from './middleware/upload.js';
 
 export function createApp() {
   const app = express();
@@ -27,7 +31,8 @@ export function createApp() {
       credentials: true,
     }),
   );
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '4mb' }));
+  app.use('/uploads', express.static(UPLOAD_DIR));
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'zogone-api', time: new Date().toISOString() });
@@ -36,6 +41,9 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/catalog', catalogRoutes);
   app.use('/api/orders', ordersRoutes);
+  app.use('/api/contact', contactRoutes);
+  app.use('/api/admin/uploads', uploadsRoutes);
+  app.use('/api/admin/reports', reportsRoutes);
   app.use('/api/admin', adminRoutes);
 
   app.use('/api', (req, res) => {

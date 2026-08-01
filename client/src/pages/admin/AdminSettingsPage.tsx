@@ -53,7 +53,7 @@ export default function AdminSettingsPage() {
       <header className="zg-admin__top">
         <div>
           <h1>Settings</h1>
-          <p>Promo bar, contact details, newsletter, and admin password.</p>
+          <p>Promo bar, contact page details, newsletter, and admin password.</p>
         </div>
       </header>
 
@@ -80,6 +80,16 @@ export default function AdminSettingsPage() {
             onChange={(e) => setSettings({ ...settings, newsletterText: e.target.value })}
           />
         </label>
+        <Button type="submit" disabled={busy}>
+          {busy ? 'Saving…' : 'Save storefront copy'}
+        </Button>
+      </form>
+
+      <form className="zg-admin-card zg-admin-form" onSubmit={onSave}>
+        <h2>Contact page</h2>
+        <p className="zg-admin-help">
+          These details appear on the public Contact page and in the site footer/nav.
+        </p>
         <label>
           Contact email
           <input
@@ -96,14 +106,74 @@ export default function AdminSettingsPage() {
           />
         </label>
         <label>
-          Store note
+          Store note (footer / short)
           <input
             value={settings.storeNote}
             onChange={(e) => setSettings({ ...settings, storeNote: e.target.value })}
           />
         </label>
+        <label>
+          Our store (contact page)
+          <input
+            value={settings.contactStore || ''}
+            onChange={(e) => setSettings({ ...settings, contactStore: e.target.value })}
+          />
+        </label>
+        <label>
+          Business hours
+          <input
+            value={settings.contactHours || ''}
+            onChange={(e) => setSettings({ ...settings, contactHours: e.target.value })}
+          />
+        </label>
+        <label>
+          Contact intro / map hint
+          <textarea
+            value={settings.contactMapHint || ''}
+            onChange={(e) => setSettings({ ...settings, contactMapHint: e.target.value })}
+          />
+        </label>
         <Button type="submit" disabled={busy}>
-          {busy ? 'Saving…' : 'Save settings'}
+          {busy ? 'Saving…' : 'Save contact details'}
+        </Button>
+      </form>
+
+      <form className="zg-admin-card zg-admin-form" onSubmit={onSave}>
+        <h2>Email notifications</h2>
+        <p className="zg-admin-help">
+          Order confirmations, status updates, and contact alerts. Configure SMTP in the server{' '}
+          <code>.env</code> (<code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASS</code>).
+          Without SMTP, messages are logged in the server console.
+        </p>
+        <label>
+          Admin notify email
+          <input
+            type="email"
+            value={settings.notifyAdminEmail || ''}
+            onChange={(e) => setSettings({ ...settings, notifyAdminEmail: e.target.value })}
+            placeholder={settings.contactEmail}
+          />
+        </label>
+        {(
+          [
+            ['emailNotifyCustomerOrders', 'Email customer when order is placed'],
+            ['emailNotifyAdminOrders', 'Email admin when order is placed'],
+            ['emailNotifyStatusUpdates', 'Email customer when order status changes'],
+            ['emailNotifyAdminContacts', 'Email admin on new contact messages'],
+            ['emailNotifyContactAutoReply', 'Auto-reply to contact form submissions'],
+          ] as const
+        ).map(([key, label]) => (
+          <label key={key} className="zg-admin-check">
+            <input
+              type="checkbox"
+              checked={settings[key] !== false}
+              onChange={(e) => setSettings({ ...settings, [key]: e.target.checked })}
+            />
+            {label}
+          </label>
+        ))}
+        <Button type="submit" disabled={busy}>
+          {busy ? 'Saving…' : 'Save notification settings'}
         </Button>
       </form>
 

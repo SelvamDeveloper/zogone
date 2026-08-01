@@ -5,6 +5,7 @@ import { paths } from '../../routes/paths';
 import { getApiErrorMessage } from '../../utils/apiError';
 import { zgToast } from '../../utils/toast';
 import Button from '../../components/zogone/Button';
+import ImageUploadField from '../../components/admin/ImageUploadField';
 
 type FormState = {
   name: string;
@@ -151,10 +152,14 @@ export default function AdminProductFormPage() {
           Compare-at price
           <input type="number" min={0} value={form.compareAtPrice} onChange={(e) => set('compareAtPrice', e.target.value)} />
         </label>
-        <label className="zg-admin-span-2">
-          Image URL
-          <input required value={form.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} />
-        </label>
+        <div className="zg-admin-span-2">
+          <ImageUploadField
+            label="Product image"
+            required
+            value={form.imageUrl}
+            onChange={(url) => set('imageUrl', url)}
+          />
+        </div>
         <label className="zg-admin-span-2">
           Short description
           <textarea value={form.shortDescription} onChange={(e) => set('shortDescription', e.target.value)} />

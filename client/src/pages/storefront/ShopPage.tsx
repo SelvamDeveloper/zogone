@@ -6,11 +6,13 @@ import { getApiErrorMessage } from '../../utils/apiError';
 import ProductCard from '../../components/storefront/ProductCard';
 import { ProductGridSkeleton } from '../../components/ui/Skeleton';
 import EmptyState from '../../components/ui/EmptyState';
+import { useCms } from '../../hooks/useCms';
 import './ShopPage.css';
 
 type SortKey = 'default' | 'price-asc' | 'price-desc' | 'name';
 
 export default function ShopPage() {
+  const cms = useCms();
   const [params] = useSearchParams();
   const q = (params.get('q') || '').trim().toLowerCase();
   const [products, setProducts] = useState<Product[]>([]);
@@ -18,6 +20,8 @@ export default function ShopPage() {
   const [error, setError] = useState('');
   const [sort, setSort] = useState<SortKey>('default');
   const [category, setCategory] = useState('all');
+  const layout = cms.productLayout;
+  const gridClass = `zg-product-grid zg-product-grid--${layout.shopGridColumns}`;
 
   useEffect(() => {
     let alive = true;
@@ -98,9 +102,9 @@ export default function ShopPage() {
         />
       ) : null}
       {!loading && !error && filtered.length > 0 ? (
-        <div className="zg-product-grid">
+        <div className={gridClass}>
           {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} layout={layout} />
           ))}
         </div>
       ) : null}

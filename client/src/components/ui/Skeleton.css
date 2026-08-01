@@ -41,13 +41,13 @@
 }
 
 @media (min-width: 640px) {
-  .zg-product-grid {
+  .zg-product-grid:not([class*='zg-product-grid--']) {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .zg-product-grid {
+  .zg-product-grid:not([class*='zg-product-grid--']) {
     grid-template-columns: repeat(3, 1fr);
   }
 }

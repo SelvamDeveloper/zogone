@@ -204,7 +204,9 @@
   margin-top: 4px;
 }
 
-.zg-product-grid--2 {
+.zg-product-grid--2,
+.zg-product-grid--3,
+.zg-product-grid--4 {
   grid-template-columns: 1fr;
 }
 
@@ -367,6 +369,14 @@
     grid-template-columns: repeat(2, 1fr);
     max-width: 880px;
     margin-inline: auto;
+  }
+
+  .zg-product-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .zg-product-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .zg-banner-pair {

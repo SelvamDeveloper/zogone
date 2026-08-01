@@ -8,6 +8,7 @@ import {
   collections as seedCollections,
   journalPosts as seedJournal,
 } from '../data/catalog.js';
+import { defaultCms } from '../cms/defaultCms.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = process.env.VERCEL
@@ -26,6 +27,15 @@ function defaultSettings() {
     contactEmail: 'hello@zogone.com',
     contactPhone: '7871229126',
     storeNote: 'Online only — India',
+    contactStore: 'Online only — India',
+    contactHours: 'Replies within 1–2 business days',
+    contactMapHint: 'Reach us at hello@zogone.com or Instagram @zogonedotcom.',
+    notifyAdminEmail: process.env.MAIL_NOTIFY_TO || process.env.ADMIN_EMAIL || 'admin@zogone.com',
+    emailNotifyCustomerOrders: true,
+    emailNotifyAdminOrders: true,
+    emailNotifyStatusUpdates: true,
+    emailNotifyAdminContacts: true,
+    emailNotifyContactAutoReply: true,
   };
 }
 
@@ -48,9 +58,16 @@ async function buildDefaultStore() {
     products: structuredClone(seedProducts),
     categories: structuredClone(seedCategories),
     collections: structuredClone(seedCollections),
-    journal: structuredClone(seedJournal),
+    journal: structuredClone(seedJournal).map((p) => ({
+      ...p,
+      body: p.body || '',
+      status: p.status || 'published',
+      publishedAt: p.publishedAt || new Date().toISOString(),
+    })),
     orders: [],
+    contacts: [],
     settings: defaultSettings(),
+    cms: defaultCms(),
   };
 }
 
@@ -66,7 +83,27 @@ export async function initStore() {
   if (fs.existsSync(STORE_PATH)) {
     store = JSON.parse(fs.readFileSync(STORE_PATH, 'utf8'));
     if (!store.settings) store.settings = defaultSettings();
+    else store.settings = { ...defaultSettings(), ...store.settings };
     if (!store.orders) store.orders = [];
+    if (!store.contacts) store.contacts = [];
+    if (!store.cms) store.cms = defaultCms();
+    else store.cms = {
+      ...defaultCms(),
+      ...store.cms,
+      sections: { ...defaultCms().sections, ...(store.cms.sections || {}) },
+      productLayout: { ...defaultCms().productLayout, ...(store.cms.productLayout || {}) },
+      heroSlides: store.cms.heroSlides?.length ? store.cms.heroSlides : defaultCms().heroSlides,
+      promoTiles: store.cms.promoTiles?.length ? store.cms.promoTiles : defaultCms().promoTiles,
+      bannerPair: store.cms.bannerPair?.length ? store.cms.bannerPair : defaultCms().bannerPair,
+    };
+    if (Array.isArray(store.journal)) {
+      store.journal = store.journal.map((p) => ({
+        ...p,
+        body: p.body || '',
+        status: p.status || 'published',
+        publishedAt: p.publishedAt || null,
+      }));
+    }
     if (!store.users?.length) {
       const fresh = await buildDefaultStore();
       store.users = fresh.users;

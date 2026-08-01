@@ -152,16 +152,109 @@ export const REVIEWS = [
 ];
 
 export const ABOUT = {
-  h1: 'About Zogone',
+  h1: 'About Our Online Store',
+  subtitle: 'Premium Clothing at Affordable Price Everyone Deserves their Own Clothes',
+  heroImages: [
+    {
+      src: 'https://zogone.com/wp-content/uploads/2023/09/20230930182647_fpdl.in_olive-tshirt-hanger-photo-realistic-illustration_676904-8946_large.jpg',
+      alt: 'Zogone',
+    },
+    {
+      src: 'https://zogone.com/wp-content/uploads/2023/09/20230930182844_fpdl.in_indigo-tshirt-hanger-photo-realistic-illustration_676904-8933_large.jpg',
+      alt: 'Zogone',
+    },
+  ],
   storyTitle: 'Our Story',
   storyLead:
-    'Zogone is a handmade bleach-art brand creating rare, story-driven designs in tiny drops. Each piece is unique, inspired by history, space, and mystery more than clothing. Since 2024.',
+    'Zogone is a handmade bleach-art brand creating rare, story-driven designs in tiny drops. Each piece is unique, inspired by history, space, and mystery more than clothing. “Since 2024”',
   storyBody:
     'Zogone began with a fascination for history, mystery, and the universe. Every design comes from that curiosity. Some ideas are drawn from ancient civilizations, some from forgotten myths, and others from the vast unknown of space. Each shirt is made by hand with bleach art, so no two are ever the same. We keep every drop small, often just ten pieces, and each one is numbered. When you own a Zogone piece, you hold something rare that carries its own story.',
+  signatureImage: 'https://zogone.com/wp-content/uploads/2023/09/img-e1696088179879.png',
+  missionTitle: 'Our Mission',
   mission:
-    'Unlock the story behind every design. Follow hidden clues, solve mysteries, and be among the few who can claim our ultra-limited drops.',
-  madeWithCare:
-    'Each shirt is handmade using bleach art on heavy cotton. Every piece is numbered to mark its place in the collection and packaged with small details for those who like to notice the hidden things.',
+    'Our mission is to craft clothing that sparks curiosity. Every drop is designed to be more than fashion. It is a puzzle, a piece of art, and something worth collecting.',
+  visionTitle: 'Our Vision',
+  vision:
+    'We want to build a community of people who love stories, art, and mystery. Zogone is for those who enjoy discovering hidden meanings and owning pieces that are truly rare. Our vision is to keep creating clothing that feels unique, thoughtful, and timeless.',
+  missionImage:
+    'https://zogone.com/wp-content/uploads/2023/09/20230930182216_fpdl.in_professional-t-shirt-product-shot-hanging-display-generative-ai_978425-635_large.jpg',
+  pillarsTitle: 'Responsible and Sustainable Development',
+  pillars: [
+    {
+      icon: 'puzzle' as const,
+      title: 'Happy Customer',
+      text: 'Unlock the story behind every design. Follow hidden clues, solve mysteries, and be among the few who can claim our ultra-limited drops.',
+    },
+    {
+      icon: 'rocket' as const,
+      title: 'Free Shipping',
+      text: 'Free Shipping T-Shirt Business while searching for some new additions to mywardrobe, and I must say, I was pleasantly surprised by my experience.',
+    },
+    {
+      icon: 'heart' as const,
+      title: 'Made With Care',
+      text: 'Each shirt is handmade using bleach art on heavy cotton. Every piece is numbered to mark its place in the collection and packaged with small details for those who like to notice the hidden things.',
+    },
+  ],
+  teamTitle: 'The Leader Board Of Our Company',
+  team: [
+    {
+      name: 'Selvam S',
+      role: 'Founder/CEO',
+      image: 'https://zogone.com/wp-content/uploads/2023/09/Profile-.jpg',
+      linkedin: 'https://www.linkedin.com/in/selvam-s-8a377926a/',
+      instagram: 'https://www.instagram.com/mindset.seller/',
+      youtube: 'https://www.youtube.com/channel/UCpjd_BHQS63HU0T9PGiXtHw',
+    },
+    {
+      name: 'Claude K. Amadeo',
+      role: 'Sales Director',
+      image: 'https://zogone.com/wp-content/uploads/2023/04/about-us-team-1.jpg',
+    },
+    {
+      name: 'Linda M. Dugan',
+      role: 'Manager',
+      image: 'https://zogone.com/wp-content/uploads/2023/04/about-us-team-1.jpg',
+    },
+    {
+      name: 'Mark Pocket',
+      role: 'Product Manager',
+      image: 'https://zogone.com/wp-content/uploads/2023/04/about-us-team-1.jpg',
+    },
+  ],
+  testimonials: [
+    {
+      title: 'Alukas is my favourite store',
+      quote:
+        'Owning a Zogone shirt feels like holding a piece of art. The bleach art is incredible, and the mystery behind each design makes it even more special.',
+      name: 'Arjun S., Collector',
+    },
+    {
+      title: 'Beautiful products',
+      quote:
+        'I love the puzzle journey! Decoding the clues to get my shirt made the experience unforgettable. It’s not just clothing, it’s an adventure.',
+      name: 'Meera K., Mystery Seeker',
+    },
+    {
+      title: 'Lovely products',
+      quote:
+        'The limited drops make every piece feel rare. I’ve never worn anything like it, people keep asking where I got it.',
+      name: 'Rahul P., Streetwear Enthusiast',
+    },
+    {
+      title: 'Lovely products',
+      quote:
+        'Zogone turns fashion into a game. Solving the hidden codes and receiving a shirt that’s one of ten in the world is amazing.',
+      name: 'Anika D., Collector & Puzzle Lover',
+    },
+    {
+      title: 'Lovely products',
+      quote:
+        'Each design tells a story. From history to space, I feel connected to something bigger when I wear Zogone.',
+      name: 'Sohan R., History Buff',
+    },
+  ],
+  testimonialAvatar: 'https://zogone.com/wp-content/uploads/2023/09/cropped-fav-icon.png',
 };
 
 export const CONTACT = {

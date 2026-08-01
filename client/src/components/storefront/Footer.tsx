@@ -1,16 +1,30 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { paths } from '../../routes/paths';
 import Input from '../zogone/Input';
 import Button from '../zogone/Button';
 import { zgToast } from '../../utils/toast';
 import { ASSETS, JOURNAL, SITE } from '../../content/site';
+import { catalogApi } from '../../api/client';
+import type { JournalPost } from '../../types/catalog';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
 import './Footer.css';
 
 export default function Footer() {
   const settings = useSiteSettings();
   const [email, setEmail] = useState('');
+  const [posts, setPosts] = useState<JournalPost[]>(JOURNAL.slice(0, 2));
+
+  useEffect(() => {
+    catalogApi
+      .journal()
+      .then((res) => {
+        if (res.data?.length) setPosts(res.data.slice(0, 2));
+      })
+      .catch(() => {
+        /* keep fallback */
+      });
+  }, []);
 
   function onSubscribe(e: FormEvent) {
     e.preventDefault();
@@ -54,6 +68,9 @@ export default function Footer() {
               <Link to={paths.about}>About Us</Link>
             </li>
             <li>
+              <Link to={paths.journal}>Journal</Link>
+            </li>
+            <li>
               <Link to={paths.trackOrder}>Order Tracking</Link>
             </li>
             <li>
@@ -88,10 +105,14 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h3>Store Details</h3>
+          <h3>Need Help?</h3>
           <ul>
             <li>
-              Email: <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>
+              Phone: <a href={`tel:${settings.contactPhone}`}>{settings.contactPhone}</a>
+            </li>
+            <li>
+              Email:{' '}
+              <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>
             </li>
             <li>
               Website:{' '}
@@ -137,10 +158,12 @@ export default function Footer() {
         <div>
           <h3>Recent Posts</h3>
           <ul className="zg-footer__posts">
-            {JOURNAL.slice(0, 2).map((post) => (
+            {posts.map((post) => (
               <li key={post.id}>
-                <strong>{post.title}</strong>
-                <span>{post.date}</span>
+                <Link to={paths.journalPost(post.slug)}>
+                  <strong>{post.title}</strong>
+                  <span>{post.date}</span>
+                </Link>
               </li>
             ))}
           </ul>

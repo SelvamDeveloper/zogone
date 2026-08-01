@@ -30,7 +30,12 @@ import AdminOrderDetailPage from './pages/admin/AdminOrderDetailPage';
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage';
 import AdminCollectionsPage from './pages/admin/AdminCollectionsPage';
 import AdminJournalPage from './pages/admin/AdminJournalPage';
+import AdminContactsPage from './pages/admin/AdminContactsPage';
+import AdminCmsPage from './pages/admin/AdminCmsPage';
+import AdminReportsPage from './pages/admin/AdminReportsPage';
 import AdminSettingsPage from './pages/admin/AdminSettingsPage';
+import JournalPage from './pages/storefront/JournalPage';
+import JournalPostPage from './pages/storefront/JournalPostPage';
 import { paths } from './routes/paths';
 
 export default function App() {
@@ -67,6 +72,12 @@ export default function App() {
               <Route path="collections/" element={<AdminCollectionsPage />} />
               <Route path="journal" element={<AdminJournalPage />} />
               <Route path="journal/" element={<AdminJournalPage />} />
+              <Route path="contacts" element={<AdminContactsPage />} />
+              <Route path="contacts/" element={<AdminContactsPage />} />
+              <Route path="cms" element={<AdminCmsPage />} />
+              <Route path="cms/" element={<AdminCmsPage />} />
+              <Route path="reports" element={<AdminReportsPage />} />
+              <Route path="reports/" element={<AdminReportsPage />} />
               <Route path="settings" element={<AdminSettingsPage />} />
               <Route path="settings/" element={<AdminSettingsPage />} />
             </Route>
@@ -83,6 +94,10 @@ export default function App() {
               <Route path="contact/" element={<ContactPage />} />
               <Route path="faq" element={<FaqPage />} />
               <Route path="faq/" element={<FaqPage />} />
+              <Route path="journal" element={<JournalPage />} />
+              <Route path="journal/" element={<JournalPage />} />
+              <Route path="journal/:slug" element={<JournalPostPage />} />
+              <Route path="journal/:slug/" element={<JournalPostPage />} />
               <Route path="cart" element={<CartPage />} />
               <Route path="cart/" element={<CartPage />} />
               <Route path="checkout" element={<CheckoutPage />} />

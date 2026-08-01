@@ -1,41 +1,54 @@
 import { useState, type FormEvent } from 'react';
 import Input from '../../components/zogone/Input';
 import Button from '../../components/zogone/Button';
+import { contactApi } from '../../api/client';
+import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { getApiErrorMessage } from '../../utils/apiError';
 import { zgToast } from '../../utils/toast';
-import { CONTACT } from '../../content/site';
 import './ContentPages.css';
 
 export default function ContactPage() {
+  const settings = useSiteSettings();
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [busy, setBusy] = useState(false);
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    zgToast.success('Message sent');
-    setForm({ name: '', email: '', subject: '', message: '' });
+    setBusy(true);
+    try {
+      await contactApi.submit(form);
+      zgToast.success('Message sent — we will get back to you soon.');
+      setForm({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      zgToast.error(getApiErrorMessage(err, 'Could not send message. Try again.'));
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
     <div className="zg-content zg-container">
       <p className="zg-breadcrumb">Home / Contact</p>
       <h1>Contact</h1>
-      <p>{CONTACT.mapHint}</p>
+      <p>{settings.contactMapHint}</p>
 
       <div className="zg-contact-grid">
         <div className="zg-contact-cards">
           <div>
             <h2>OUR STORE</h2>
-            <p>{CONTACT.store}</p>
+            <p>{settings.contactStore || settings.storeNote}</p>
           </div>
           <div>
             <h2>CONTACT INFO</h2>
-            <p>Telephone: {CONTACT.telephone}</p>
+            <p>Telephone: {settings.contactPhone}</p>
             <p>
-              E-mail: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              E-mail:{' '}
+              <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>
             </p>
           </div>
           <div>
             <h2>BUSNESS HOURS</h2>
-            <p>{CONTACT.hours}</p>
+            <p>{settings.contactHours}</p>
           </div>
         </div>
 
@@ -72,7 +85,9 @@ export default function ContactPage() {
               onChange={(e) => setForm({ ...form, message: e.target.value })}
             />
           </label>
-          <Button type="submit">Send message</Button>
+          <Button type="submit" disabled={busy}>
+            {busy ? 'Sending…' : 'Send message'}
+          </Button>
         </form>
       </div>
     </div>

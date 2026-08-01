@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getStore, nextId, saveStore } from '../store/db.js';
+import { notifyOrderPlaced } from '../mail/notifications.js';
 
 const router = Router();
 
@@ -84,6 +85,12 @@ router.post('/', (req, res) => {
 
   db.orders.unshift(order);
   saveStore();
+
+  // Fire-and-forget — never block checkout on SMTP
+  void notifyOrderPlaced(order).catch((err) => {
+    console.error('[notify] order placed failed:', err.message);
+  });
+
   res.status(201).json(order);
 });
 

@@ -38,7 +38,53 @@ export type JournalPost = {
   category: string;
   date: string;
   excerpt: string;
+  body?: string;
   image: string;
+  status?: 'draft' | 'published';
+  publishedAt?: string | null;
+};
+
+export type CmsHeroSlide = {
+  id: string;
+  title: string;
+  subtitle: string;
+  cta: string;
+  link: string;
+  image: string;
+};
+
+export type CmsPromoTile = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  cta: string;
+  link: string;
+  image: string;
+};
+
+export type CmsBanner = {
+  id: string;
+  title: string;
+  cta: string;
+  link: string;
+  image: string;
+};
+
+export type ProductLayoutSettings = {
+  homeGridColumns: 2 | 3 | 4;
+  shopGridColumns: 2 | 3 | 4;
+  cardStyle: 'minimal' | 'bordered' | 'overlay';
+  imageAspect: 'portrait' | 'square' | 'landscape';
+  showEdition: boolean;
+  showCompareAt: boolean;
+};
+
+export type CmsContent = {
+  heroSlides: CmsHeroSlide[];
+  promoTiles: CmsPromoTile[];
+  bannerPair: CmsBanner[];
+  sections: Record<string, string>;
+  productLayout: ProductLayoutSettings;
 };
 
 export type CartItem = {

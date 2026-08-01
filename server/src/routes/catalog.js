@@ -30,11 +30,25 @@ router.get('/drops/current', (_req, res) => {
 });
 
 router.get('/journal', (_req, res) => {
-  res.json(getStore().journal);
+  const posts = (getStore().journal || []).filter((p) => p.status !== 'draft');
+  res.json(posts);
+});
+
+router.get('/journal/:slug', (req, res) => {
+  const post = (getStore().journal || []).find(
+    (p) => p.slug === req.params.slug && p.status !== 'draft',
+  );
+  if (!post) return res.status(404).json({ message: 'Post not found' });
+  res.json(post);
 });
 
 router.get('/settings', (_req, res) => {
   res.json(getStore().settings);
+});
+
+router.get('/cms', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json(getStore().cms);
 });
 
 export default router;

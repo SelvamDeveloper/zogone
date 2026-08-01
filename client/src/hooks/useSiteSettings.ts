@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { catalogApi } from '../api/client';
 import type { SiteSettings } from '../types/admin';
-import { NEWSLETTER, PROMO_BAR, SITE } from '../content/site';
+import { CONTACT, NEWSLETTER, PROMO_BAR, SITE } from '../content/site';
 
 const fallback: SiteSettings = {
   promoBar: PROMO_BAR,
@@ -9,7 +9,10 @@ const fallback: SiteSettings = {
   newsletterText: NEWSLETTER.text,
   contactEmail: SITE.email,
   contactPhone: SITE.phoneDisplay,
-  storeNote: 'Online only — India',
+  storeNote: CONTACT.store,
+  contactStore: CONTACT.store,
+  contactHours: CONTACT.hours,
+  contactMapHint: CONTACT.mapHint,
 };
 
 export function useSiteSettings() {

@@ -5,6 +5,8 @@ export const paths = {
   about: '/about/',
   contact: '/contact/',
   faq: '/faq/',
+  journal: '/journal/',
+  journalPost: (slug: string) => `/journal/${slug}/`,
   cart: '/cart/',
   checkout: '/checkout/',
   wishlist: '/wishlist/',
@@ -23,5 +25,8 @@ export const paths = {
   adminCategories: '/admin/categories/',
   adminCollections: '/admin/collections/',
   adminJournal: '/admin/journal/',
+  adminContacts: '/admin/contacts/',
+  adminCms: '/admin/cms/',
+  adminReports: '/admin/reports/',
   adminSettings: '/admin/settings/',
 } as const;

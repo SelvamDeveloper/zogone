@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { API_BASE_URL } from '../config/env';
-import type { Collection, JournalPost, Product } from '../types/catalog';
+import type { CmsContent, Collection, JournalPost, Product } from '../types/catalog';
 import type { AuthUser } from '../context/AuthContext';
 import type { Order, SiteSettings } from '../types/admin';
 
@@ -51,7 +51,9 @@ export const catalogApi = {
       ...res,
       data: asArray<JournalPost>(res.data),
     })),
+  journalPost: (slug: string) => api.get<JournalPost>(`/catalog/journal/${slug}`),
   settings: () => api.get<SiteSettings>('/catalog/settings'),
+  cms: () => api.get<CmsContent>('/catalog/cms'),
 };
 
 export const authApi = {
@@ -82,6 +84,11 @@ export const ordersApi = {
   }) => api.post<Order>('/orders', body),
   track: (orderId: string, email: string) =>
     api.get<Partial<Order>>('/orders/track', { params: { orderId, email } }),
+};
+
+export const contactApi = {
+  submit: (body: { name: string; email: string; subject: string; message: string }) =>
+    api.post<{ id: string; message: string }>('/contact', body),
 };
 
 export const healthApi = {
