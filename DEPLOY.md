@@ -1,13 +1,13 @@
 # Deploy Zogone
 
-Repo: https://github.com/SelvamDeveloper/zogone
+- Repo: https://github.com/SelvamDeveloper/zogone  
+- Live storefront: https://zogone.vercel.app  
 
-## Client (Vercel)
+## Client (Vercel) — live
 
-1. Import `SelvamDeveloper/zogone` in [Vercel](https://vercel.com/new).
-2. Framework: Vite (uses root `vercel.json`).
-3. Env (optional): `VITE_API_URL` = your API origin, e.g. `https://zogone-api.onrender.com/api`.
-4. Deploy.
+Already deployed and linked to this GitHub repo. Future pushes to `master` rebuild automatically.
+
+Set project env `VITE_API_URL` to your API URL (e.g. `https://your-api.onrender.com/api`) so the shop talks to the Express backend in production.
 
 ## API (Render / Railway)
 
