@@ -14,9 +14,9 @@ export const adminApi = {
 
   products: () => api.get<Product[]>('/admin/products'),
   product: (id: string) => api.get<Product>(`/admin/products/${id}`),
-  createProduct: (body: Partial<Product> & { imageUrl?: string }) =>
+  createProduct: (body: Record<string, unknown>) =>
     api.post<Product>('/admin/products', body),
-  updateProduct: (id: string, body: Partial<Product> & { imageUrl?: string }) =>
+  updateProduct: (id: string, body: Record<string, unknown>) =>
     api.put<Product>(`/admin/products/${id}`, body),
   deleteProduct: (id: string) => api.delete(`/admin/products/${id}`),
 
