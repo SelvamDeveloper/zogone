@@ -24,7 +24,7 @@ export default function ShopPage() {
     catalogApi
       .products()
       .then((res) => {
-        if (alive) setProducts(res.data);
+        if (alive) setProducts(Array.isArray(res.data) ? res.data : []);
       })
       .catch((err) => {
         if (alive) setError(getApiErrorMessage(err, 'Unable to load shop'));

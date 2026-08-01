@@ -15,12 +15,36 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use((response) => {
+  const ct = String(response.headers['content-type'] || '');
+  if (ct.includes('text/html')) {
+    return Promise.reject(new Error('API unavailable'));
+  }
+  return response;
+});
+
+function asArray<T>(data: unknown): T[] {
+  return Array.isArray(data) ? (data as T[]) : [];
+}
+
 export const catalogApi = {
-  products: () => api.get<Product[]>('/catalog/products'),
+  products: () =>
+    api.get<Product[]>('/catalog/products').then((res) => ({
+      ...res,
+      data: asArray<Product>(res.data),
+    })),
   product: (slug: string) => api.get<Product>(`/catalog/products/${slug}`),
-  collections: () => api.get<Collection[]>('/catalog/collections'),
+  collections: () =>
+    api.get<Collection[]>('/catalog/collections').then((res) => ({
+      ...res,
+      data: asArray<Collection>(res.data),
+    })),
   currentDrop: () => api.get<Collection>('/catalog/drops/current'),
-  journal: () => api.get<JournalPost[]>('/catalog/journal'),
+  journal: () =>
+    api.get<JournalPost[]>('/catalog/journal').then((res) => ({
+      ...res,
+      data: asArray<JournalPost>(res.data),
+    })),
   settings: () => api.get<SiteSettings>('/catalog/settings'),
 };
 

@@ -28,7 +28,7 @@ export default function HomePage() {
     catalogApi
       .products()
       .then((p) => {
-        if (alive) setProducts(p.data);
+        if (alive) setProducts(Array.isArray(p.data) ? p.data : []);
       })
       .catch((err) => {
         if (alive) setError(getApiErrorMessage(err, 'Unable to load catalog'));
