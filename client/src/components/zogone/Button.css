@@ -1,0 +1,79 @@
+.zg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--zg-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    background var(--zg-fast) var(--zg-ease),
+    color var(--zg-fast) var(--zg-ease),
+    border-color var(--zg-fast) var(--zg-ease);
+}
+
+.zg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zg-btn--sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.zg-btn--md {
+  height: 44px;
+  padding: 0 24px;
+  font-size: 13px;
+}
+
+.zg-btn--lg {
+  height: 52px;
+  padding: 0 32px;
+  font-size: 14px;
+}
+
+.zg-btn--primary {
+  background: var(--zg-charcoal);
+  color: var(--zg-inverse);
+}
+
+.zg-btn--primary:hover:not(:disabled) {
+  background: var(--zg-ink);
+}
+
+.zg-btn--secondary {
+  background: transparent;
+  color: var(--zg-charcoal);
+  border-color: var(--zg-charcoal);
+}
+
+.zg-btn--secondary:hover:not(:disabled) {
+  background: var(--zg-ash);
+}
+
+.zg-btn--ghost {
+  background: transparent;
+  color: var(--zg-charcoal);
+  border-color: var(--zg-line);
+}
+
+.zg-btn--text {
+  background: transparent;
+  color: var(--zg-charcoal);
+  height: auto;
+  padding: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.zg-btn--text:hover:not(:disabled) {
+  color: var(--zg-ink);
+  text-decoration: underline;
+}

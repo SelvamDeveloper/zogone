@@ -1,0 +1,351 @@
+.zg-admin-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: var(--zg-font);
+  color: var(--zg-graphite);
+  background: var(--zg-ash);
+}
+
+.zg-admin {
+  --admin-sidebar: 260px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--admin-sidebar) 1fr;
+  font-family: var(--zg-font);
+  background: #f3f1ee;
+  color: var(--zg-ink);
+}
+
+.zg-admin__sidebar {
+  background: var(--zg-ink);
+  color: #fff;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.zg-admin__brand {
+  display: grid;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.zg-admin__brand strong {
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.zg-admin__brand span {
+  font-size: 12px;
+  color: var(--zg-bleach);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.zg-admin__nav {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+
+.zg-admin__nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.zg-admin__nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.zg-admin__nav a.active {
+  background: rgba(237, 232, 225, 0.14);
+  color: #fff;
+}
+
+.zg-admin__nav-label {
+  margin: 16px 12px 6px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.zg-admin__sidebar-foot {
+  display: grid;
+  gap: 10px;
+  padding: 0 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 16px;
+}
+
+.zg-admin__sidebar-foot p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.zg-admin__sidebar-foot button,
+.zg-admin__sidebar-foot a {
+  font-size: 13px;
+  color: var(--zg-bleach);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.zg-admin__main {
+  padding: 32px 36px 64px;
+  min-width: 0;
+}
+
+.zg-admin__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.zg-admin__top h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--zg-ink);
+}
+
+.zg-admin__top p {
+  margin-top: 4px;
+  color: var(--zg-graphite);
+  font-size: 14px;
+}
+
+.zg-admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.zg-admin-stat {
+  background: #fff;
+  border: 1px solid var(--zg-line);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.zg-admin-stat strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--zg-ink);
+}
+
+.zg-admin-stat span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--zg-stone);
+}
+
+.zg-admin-card {
+  background: #fff;
+  border: 1px solid var(--zg-line);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.zg-admin-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.zg-admin-table-wrap {
+  overflow-x: auto;
+}
+
+.zg-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.zg-admin-table th,
+.zg-admin-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--zg-line);
+  vertical-align: middle;
+}
+
+.zg-admin-table th {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zg-stone);
+  font-weight: 600;
+}
+
+.zg-admin-table img {
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--zg-ash);
+}
+
+.zg-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zg-admin-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--zg-bleach);
+  color: var(--zg-ink);
+}
+
+.zg-admin-badge--ok {
+  background: #e4efe9;
+  color: var(--zg-success);
+}
+
+.zg-admin-badge--warn {
+  background: #f3ecda;
+  color: var(--zg-warning);
+}
+
+.zg-admin-badge--danger {
+  background: #f3e4e4;
+  color: var(--zg-danger);
+}
+
+.zg-admin-form {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.zg-admin-form--grid {
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.zg-admin-form--grid .zg-admin-span-2 {
+  grid-column: 1 / -1;
+}
+
+.zg-admin-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--zg-charcoal);
+}
+
+.zg-admin-form input,
+.zg-admin-form textarea,
+.zg-admin-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--zg-line);
+  background: #fff;
+  color: var(--zg-ink);
+  border-radius: 4px;
+}
+
+.zg-admin-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.zg-admin-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.zg-admin-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(17, 17, 17, 0.04), transparent),
+    var(--zg-bleach);
+  padding: 24px;
+}
+
+.zg-admin-login__card {
+  width: min(100%, 420px);
+  background: #fff;
+  border: 1px solid var(--zg-line);
+  border-radius: 8px;
+  padding: 36px 32px;
+}
+
+.zg-admin-login__card h1 {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--zg-ink);
+}
+
+.zg-admin-login__card > p {
+  margin: 8px 0 24px;
+  color: var(--zg-graphite);
+  font-size: 14px;
+}
+
+.zg-admin-empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--zg-stone);
+}
+
+.zg-admin-check {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  flex-direction: row !important;
+}
+
+.zg-admin-check input {
+  width: auto;
+}
+
+@media (max-width: 900px) {
+  .zg-admin {
+    grid-template-columns: 1fr;
+  }
+
+  .zg-admin__sidebar {
+    position: relative;
+    height: auto;
+  }
+
+  .zg-admin__main {
+    padding: 20px 16px 48px;
+  }
+
+  .zg-admin-form--grid {
+    grid-template-columns: 1fr;
+  }
+}

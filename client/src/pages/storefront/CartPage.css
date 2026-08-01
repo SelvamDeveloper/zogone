@@ -1,0 +1,81 @@
+.zg-cart {
+  padding: 48px 0 80px;
+}
+
+.zg-cart h1 {
+  font-size: 36px;
+  color: var(--zg-ink);
+  margin-bottom: 32px;
+}
+
+.zg-cart__layout {
+  display: grid;
+  gap: 32px;
+}
+
+.zg-cart__row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--zg-line);
+}
+
+.zg-cart__row img {
+  width: 96px;
+  height: 120px;
+  object-fit: cover;
+  background: var(--zg-ash);
+  border-radius: var(--zg-radius-image);
+}
+
+.zg-cart__row h2 {
+  font-size: 18px;
+  color: var(--zg-ink);
+  font-weight: 500;
+}
+
+.zg-cart__qty {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.zg-cart__qty input {
+  width: 64px;
+  height: 40px;
+  border: 1px solid var(--zg-line);
+  padding: 0 10px;
+}
+
+.zg-cart__summary {
+  border: 1px solid var(--zg-line);
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.zg-cart__summary h2 {
+  font-size: 18px;
+  color: var(--zg-ink);
+}
+
+.zg-cart__summary p {
+  display: flex;
+  justify-content: space-between;
+}
+
+.zg-cart__note {
+  font-size: 13px;
+  color: var(--zg-stone);
+  display: block !important;
+}
+
+@media (min-width: 900px) {
+  .zg-cart__layout {
+    grid-template-columns: 1.4fr 0.8fr;
+    align-items: start;
+  }
+}

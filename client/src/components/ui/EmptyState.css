@@ -1,0 +1,18 @@
+.zg-empty {
+  text-align: center;
+  padding: 64px 24px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.zg-empty__title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--zg-ink);
+}
+
+.zg-empty__desc {
+  max-width: 420px;
+  color: var(--zg-graphite);
+}

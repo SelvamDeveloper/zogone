@@ -1,0 +1,383 @@
+.zg-hero {
+  position: relative;
+  min-height: min(78vh, 700px);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  background: var(--zg-ink);
+  border-radius: 0 0 var(--zg-radius-image) var(--zg-radius-image);
+  margin: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .zg-hero {
+    margin: 0 max(16px, calc((100% - var(--zg-max)) / 2));
+  }
+}
+
+.zg-hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s var(--zg-ease);
+}
+
+.zg-hero__slide.is-active {
+  opacity: 1;
+}
+
+.zg-hero__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zg-hero__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.2), rgba(17, 17, 17, 0.72));
+}
+
+.zg-hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 64px 24px 72px;
+  max-width: 600px;
+  color: #fff;
+  margin-left: 0;
+  width: auto;
+}
+
+.zg-hero__title {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.15;
+  font-weight: 600;
+  color: #fff;
+  white-space: pre-line;
+}
+
+.zg-hero__subtitle {
+  margin-top: 14px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 38ch;
+}
+
+.zg-hero__cta {
+  display: inline-flex;
+  margin-top: 24px;
+  padding: 12px 28px;
+  background: #fff;
+  color: #111;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.zg-hero__cta:hover {
+  background: var(--zg-bleach);
+}
+
+.zg-hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.zg-hero__dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.zg-hero__dots button.is-active {
+  background: #fff;
+}
+
+.zg-section {
+  padding: 56px 0;
+}
+
+.zg-section__head {
+  margin-bottom: 28px;
+}
+
+.zg-section__head--center {
+  text-align: center;
+}
+
+.zg-section__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zg-oxidised);
+  margin-bottom: 8px;
+}
+
+.zg-section__head h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--zg-ink);
+}
+
+.zg-section__sub {
+  margin-top: 8px;
+  color: var(--zg-graphite);
+  max-width: 42ch;
+  margin-inline: auto;
+}
+
+.zg-tiles {
+  display: grid;
+  gap: 16px;
+}
+
+.zg-tile {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  color: #fff;
+  border-radius: var(--zg-radius-image);
+}
+
+.zg-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--zg-radius-image);
+}
+
+.zg-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--zg-radius-image);
+  background: linear-gradient(180deg, transparent 30%, rgba(17, 17, 17, 0.7));
+}
+
+.zg-tile__copy {
+  position: relative;
+  z-index: 1;
+  padding: 22px;
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.zg-tile__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zg-bleach);
+}
+
+.zg-tile__copy h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.zg-tile__copy span {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 4px;
+}
+
+.zg-product-grid--2 {
+  grid-template-columns: 1fr;
+}
+
+.zg-banner-pair {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+.zg-banner {
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  color: #fff;
+  border-radius: var(--zg-radius-image);
+}
+
+.zg-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--zg-radius-image);
+}
+
+.zg-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--zg-radius-image);
+  background: rgba(17, 17, 17, 0.38);
+}
+
+.zg-banner div {
+  position: relative;
+  z-index: 1;
+  padding: 24px;
+  height: 100%;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.zg-banner h3 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.zg-banner span {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.zg-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+
+.zg-tabs button {
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.zg-tabs button.is-active {
+  color: #222;
+  box-shadow: inset 0 -1px 0 #222;
+}
+
+.zg-section--review {
+  background: var(--zg-bleach);
+}
+
+.zg-review {
+  margin: 20px auto 0;
+  max-width: 640px;
+  font-size: 17px;
+  color: var(--zg-graphite);
+  font-style: italic;
+}
+
+.zg-journal-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.zg-journal-card {
+  display: grid;
+  gap: 10px;
+}
+
+.zg-journal-card img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--zg-ash);
+  border-radius: var(--zg-radius-image);
+}
+
+.zg-journal-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+.zg-journal-card__link {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #222;
+}
+
+.zg-instagram {
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  border-top: 1px solid var(--zg-line);
+}
+
+.zg-instagram h2 {
+  font-size: 28px;
+  color: #222;
+}
+
+.zg-text-link {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #222;
+}
+
+.zg-error {
+  color: var(--zg-danger);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .zg-tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .zg-product-grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  .zg-banner-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .zg-journal-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .zg-hero__content {
+    padding-left: 48px;
+  }
+}
