@@ -4,14 +4,20 @@ import type { Collection, JournalPost, Product } from '../types/catalog';
 import type { AuthUser } from '../context/AuthContext';
 import type { Order, SiteSettings } from '../types/admin';
 
+const normalizedBase = API_BASE_URL.replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: normalizedBase || '/api',
   timeout: 60000,
 });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('zogone_token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
+  // Axios treats urls starting with "/" as origin-absolute and drops baseURL.
+  if (typeof config.url === 'string' && config.url.startsWith('/')) {
+    config.url = config.url.replace(/^\/+/, '');
+  }
   return config;
 });
 
