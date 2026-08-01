@@ -9,5 +9,11 @@ let ready;
 export default async function handler(req, res) {
   if (!ready) ready = initStore();
   await ready;
+
+  // Keep Express routes mounted at /api/*
+  if (typeof req.url === 'string' && !req.url.startsWith('/api')) {
+    req.url = `/api${req.url.startsWith('/') ? '' : '/'}${req.url}`;
+  }
+
   return expressHandler(req, res);
 }
